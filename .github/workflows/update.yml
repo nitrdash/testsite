@@ -46,6 +46,13 @@ jobs:
             exit 1               # network problem: never overwrite saved data
           fi
 
+      - name: Discover new channels
+        if: github.event_name != 'push'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          DISCOVER_BUDGET: "1200"
+          ASMR_ONLY: "1"
+        run: python crawler/discover.py
       - name: Crawl YouTube
         if: github.event_name != 'push'
         env:
