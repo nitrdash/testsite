@@ -1,0 +1,74 @@
+name: Update and publish
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours (UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+
+      - name: Restore saved index
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e
+          git ls-remote --exit-code --heads "$REMOTE" data >/dev/null
+          found=$?
+          set -e
+          if [ $found -eq 0 ]; then
+            git clone --depth 1 --branch data "$REMOTE" state
+          elif [ $found -eq 2 ]; then
+            mkdir state          # first run
+          else
+            exit 1               # network problem: never overwrite saved data
+          fi
+
+      - name: Crawl YouTube
+        if: github.event_name != 'push'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python crawler/crawl.py
+
+      - name: Save index (single commit, so the repo does not keep growing)
+        if: github.event_name != 'push'
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          cd state
+          rm -rf .git
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Index update"
+          git push -qf "$REMOTE" data
+
+      - run: python crawler/build.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v5
