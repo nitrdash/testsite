@@ -1,0 +1,1 @@
+# One uploader name per line (Dailymotion or PeerTube) to leave out.

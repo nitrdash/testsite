@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASMR Description Search</title>
+<meta name="description" content="Find ASMR videos by exact words in their descriptions.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>ASMR Description Search</h1>
+<div id="stats"></div>
+<form id="form">
+  <label for="q">Exact words or phrases in the video (separate several with commas)</label>
+  <input id="q" type="search" placeholder="no talking, wooden soup">
+  <div id="chips" aria-label="Quick terms"></div>
+  <div class="row">
+    <div><label for="not">Exclude words</label><input id="not" placeholder="mouth sounds"></div>
+    <div><label for="field">Look in</label><select id="field"><option value="d">Description only</option><option value="t">Title only</option><option value="both">Title or description</option></select></div>
+    <div><label for="mode">Match</label><select id="mode"><option value="all">All terms</option><option value="any">Any term</option></select></div>
+    <div><label for="sort">Order</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="longest">Longest first</option><option value="shortest">Shortest first</option><option value="smallest">Smallest channels first</option><option value="random">Surprise me</option></select></div>
+  </div>
+  <label class="check"><input type="checkbox" id="endings"> Include word endings (tap also finds tapping)</label>
+  <label class="check"><input type="checkbox" id="clean"> Ignore hashtags and links in descriptions</label>
+  <label class="check"><input type="checkbox" id="tr"> Also search translations of my words</label>
+  <div id="langs"></div>
+  <div class="row">
+    <div><label for="size">Channel size (YouTube)</label><select id="size"><option value="">Any</option><option value="1000">Under 1K subscribers</option><option value="10000">Under 10K</option><option value="100000">Under 100K</option></select></div>
+    <div><label for="channel">Channel name contains</label><input id="channel"></div>
+    <div><label for="notch">Hide channels</label><input id="notch"></div>
+    <div><label for="source">Site</label><select id="source"><option value="">All sites</option><option value="yt">YouTube</option><option value="dm">Dailymotion</option><option value="pt">PeerTube</option></select></div>
+    <div><label for="lang">Language (where the uploader set it)</label><select id="lang"><option value="">Any</option></select></div>
+  </div>
+  <div class="row">
+    <div><label for="age">Uploaded</label><select id="age"><option value="">Any time</option><option value="7">Past week</option><option value="31">Past month</option><option value="365">Past year</option></select></div>
+    <div><label for="from">Published from</label><input id="from" type="date"></div>
+    <div><label for="to">Published to</label><input id="to" type="date"></div>
+    <div><label for="min">Minimum minutes</label><input id="min" type="number" min="0"></div>
+    <div><label for="max">Maximum minutes</label><input id="max" type="number" min="0"></div>
+  </div>
+  <button>Search</button> <button type="button" id="clear">Clear</button>
+</form>
+<p id="elsewhere" class="sub">Search the same words on other sites: <span id="links"></span></p>
+<div id="translations" class="sub"></div>
+<p id="status" role="status"></p>
+<div id="results"></div>
+<button id="more" hidden>Load more</button>
+<section id="google" hidden>
+  <h2>From the web (Google)</h2>
+  <p class="sub">Google's own matching across the sites chosen by this site's owner. Your filters don't apply, and a match isn't always in the description.</p>
+  <button type="button" id="google-go">Search Google for these words</button>
+  <div id="google-results"></div>
+</section>
+</main>
+<footer>
+Each result names its site. YouTube results come from <a href="https://www.youtube.com">YouTube</a> through YouTube API Services; Dailymotion and PeerTube results come from those services, not from YouTube. This independent site is not affiliated with any of them and covers only what it has indexed so far.
+<a href="privacy.html">Privacy and terms</a>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

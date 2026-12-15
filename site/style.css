@@ -1,0 +1,28 @@
+:root{--bg:#f7f5fb;--card:#fff;--fg:#211c2e;--mute:#6b647c;--line:#ddd7ea;--accent:#6b4bd1;--mark:#ffe58a}
+@media (prefers-color-scheme:dark){:root{--bg:#14111c;--card:#1e1a29;--fg:#ece8f5;--mute:#a49cb8;--line:#342e45;--accent:#a68cff;--mark:#6d5510}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main,footer{max-width:1080px;margin:auto;padding:16px}
+h1{margin:12px 0 0;font-size:1.7rem}
+a{color:var(--accent)}
+.sub,#stats,footer{color:var(--mute);font-size:.86rem}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+label{display:block;font-size:.82rem;color:var(--mute)}
+input,select{width:100%;padding:9px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+button{margin-top:12px;padding:10px 22px;font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--accent);color:var(--bg);cursor:pointer}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-wrap:anywhere;min-width:0}
+article img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+article h2{font-size:1rem;margin:6px 0 2px}
+article p{margin:4px 0;font-size:.88rem}
+.desc{white-space:pre-wrap;max-height:320px;overflow:auto}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+[hidden]{display:none}
+.chip,.hide{margin:8px 6px 0 0;padding:4px 10px;font-size:.82rem;font-weight:500;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:999px}
+.check{margin-top:10px}
+#links a{margin-right:6px}
+.tr{display:inline-block;margin-right:10px}
+.tr input,#langs input{width:auto;margin-right:4px}
+#google-results{background:#fff;color:#000;border-radius:8px}
+.check input{width:auto;margin-right:6px}
