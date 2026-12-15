@@ -51,11 +51,7 @@ def main():
             if p.netloc in hosts and full not in visited and full not in queue and len(queue) < 20000:
                 queue.append(full)
         time.sleep(DELAY)
-    existing = open("channels.txt", encoding="utf-8").read()
-    fresh = [f for f in sorted(found) if f.lower() not in existing.lower()]
-    if fresh:
-        with open("channels.txt", "a", encoding="utf-8") as f:
-            f.write("\n# From directories\n" + "\n".join(fresh) + "\n")
+    fresh = []
     json.dump({"visited": sorted(visited), "queue": queue, "found": sorted(found)}, open(STATE, "w"))
     print(f"pages {n}, queue left {len(queue)}, channels found {len(found)}, new {len(fresh)}")
 
