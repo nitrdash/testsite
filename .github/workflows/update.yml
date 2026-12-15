@@ -46,6 +46,13 @@ jobs:
             exit 1               # network problem: never overwrite saved data
           fi
 
+      - name: Pull from directories
+        if: github.event_name != 'push'
+        env:
+          DIRECTORIES: |
+            https://www.theasmrindex.com/channel/tags
+          DIR_MAX_PAGES: "300"
+        run: python crawler/directories.py
       - name: Discover new channels
         if: github.event_name != 'push'
         env:
