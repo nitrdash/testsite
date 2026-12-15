@@ -53,6 +53,12 @@ jobs:
             https://www.theasmrindex.com/channel/tags
           DIR_MAX_PAGES: "300"
         run: python crawler/directories.py
+      - name: Verify directory channels are ASMR
+        if: github.event_name != 'push'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VERIFY_BUDGET: "600"
+        run: python crawler/verify.py
       - name: Discover new channels
         if: github.event_name != 'push'
         env:
